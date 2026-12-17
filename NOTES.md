@@ -32,6 +32,7 @@ This is an extra artifact for TCSS 490 (worth +0.3), and it's also something I w
 - First load shows a made-up example week ("Example: Software Dev," "Example: Algorithms"). Setup has "Start fresh" to clear it.
 - **Deploy:** a GitHub Actions workflow builds the app and publishes it to GitHub Pages every time I push to `main`. A React app has to be built first, so Pages can't serve the source folder the way it does for my portfolio.
 - Added an `extra` field to my portfolio's `cards.js` so extra artifacts show as "Extra artifact 1" with an x label instead of y.
+- **GitHub repo:** created as `cm0407/Day-Planner`. GitHub made its own "Initial commit" with a one-line README, which didn't share history with my local commit. I force-pushed (`--force-with-lease`) to replace it, since the README was only a placeholder.
 
 **Abandoned (for now):**
 
@@ -42,11 +43,15 @@ This is an extra artifact for TCSS 490 (worth +0.3), and it's also something I w
 
 **What I learned:**
 
-- **[YOUR TURN: what clicked or surprised you, e.g. React state, how the scheduler picks a time slot, or why a React app needs a build step]**
+- I've always wanted a simple day scheduling site. The ones online aren't up to par with what I'd like: simple, easily accessible, and without ads.
+- The code is split into folders by job. `lib/` holds the scheduling logic in plain JavaScript with no React in it. `components/` holds the React components, which only draw things on the screen. `App.jsx` is the manager: it holds the app's state (my whole plan) and passes it down to the components as props.
+- The reason for this structure is that each part can be tested and changed on its own. The scheduling logic has its own tests that run without a browser, and I can change how a screen looks without breaking the logic.
+- I only needed to build the `Timeline` component once. It draws one day's blocks, and both the Today and Week views reuse it. The week view just draws it seven times.
 
 ## Next steps
 
 - [ ] Run it locally and try it with my real schedule
-- [ ] Create the GitHub repo `day-planner`, push, and set Pages to deploy from GitHub Actions
+- [x] Create the GitHub repo `Day-Planner` and push
+- [ ] Set Pages to deploy from GitHub Actions (Settings → Pages → Source)
 - [ ] Write my reflection on the portfolio card, push the portfolio, and submit the link to Extra Artifact 1 on Canvas
 - [ ] Possible next features: deadlines → work time, check-offs with a weekly summary, studying later in the day instead of always first thing
