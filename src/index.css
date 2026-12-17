@@ -1,25 +1,38 @@
-/* Same look as my portfolio and Facitant: a dark green gradient with
-   graph-paper lines, JetBrains Mono for labels and Inter for reading text.
+/* Look: "botanical planner paper". The page starts as a deep forest green at
+   the top and fades through mint into white paper, like light coming through
+   leaves. Cards are white stationery with dark green ink. Fraunces (a soft
+   serif) for headings, Instrument Sans for reading, JetBrains Mono for times,
+   so times line up like a planner's margin.
    Every color and font is named once here, so the theme changes in one place. */
 :root {
-  --bg-top: #03241a;
-  --bg-mid: #042016;
-  --bg-bottom: #010c07;
-  --text: #d8f3e4;
-  --muted: #8db8a3;
-  --accent: #4ade80;
-  --accent-2: #2dd4bf;
-  --accent-ink: #022c1a;
-  --card: rgba(6, 36, 24, 0.6);
-  --well: rgba(2, 18, 11, 0.7);
-  --border: rgba(74, 222, 128, 0.2);
-  --border-strong: rgba(74, 222, 128, 0.5);
-  --grid-line: rgba(74, 222, 128, 0.05);
-  --warn: #facc15;
-  --danger: #f87171;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* greens, darkest to lightest */
+  --forest: #0f3d24;
+  --pine: #14532d;
+  --leaf: #15803d;
+  --sprout: #22c55e;
+  --mint: #bbf7d0;
+  --mist: #ecfdf3;
+
+  /* paper and ink */
+  --paper: #ffffff;
+  --paper-tint: #f5faf7;
+  --ink: #0d2a1c;
+  --ink-soft: #4a6858;
+  --on-green: #f3fff7;
+
+  --line: rgba(20, 83, 45, 0.12);
+  --line-strong: rgba(20, 83, 45, 0.28);
+  --shadow: 0 1px 2px rgba(15, 61, 36, 0.06), 0 12px 32px -12px rgba(15, 61, 36, 0.18);
+
+  --warn-bg: #fef9e7;
+  --warn-line: #f5d77a;
+  --warn-ink: #7a5a00;
+  --danger: #dc2626;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -30,20 +43,28 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  color: var(--text);
+  color: var(--ink);
   line-height: 1.5;
+  /* Layers stack top to bottom: a dot grid (planner paper), a soft light
+     glow, then the green-to-white gradient that fades as you scroll down */
   background:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(74, 222, 128, 0.16), transparent 70%),
-    linear-gradient(160deg, var(--bg-top), var(--bg-mid) 50%, var(--bg-bottom));
-  background-size:
-    40px 40px,
-    40px 40px,
-    100% 100%,
-    100% 100%;
-  background-color: var(--bg-bottom);
-  background-attachment: fixed;
+    radial-gradient(circle, rgba(20, 83, 45, 0.09) 1px, transparent 1.2px) 0 0 / 22px 22px,
+    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(187, 247, 208, 0.35), transparent 70%),
+    linear-gradient(
+      180deg,
+      var(--forest) 0,
+      var(--pine) 120px,
+      #2f7d52 260px,
+      #8fd3aa 460px,
+      var(--mist) 680px,
+      var(--paper) 1000px
+    );
+  background-color: var(--paper);
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+
+::selection {
+  background: var(--mint);
 }
 
 button,
@@ -54,7 +75,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--leaf);
   outline-offset: 2px;
 }
 
@@ -63,7 +84,7 @@ select {
 .app {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  padding: 1.75rem 1.25rem 3rem;
 }
 
 .site-header {
@@ -72,55 +93,67 @@ select {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  color: var(--on-green);
 }
 
 .brand {
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
-.prompt {
-  color: var(--accent);
+.brand em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--mint);
 }
-.cursor {
-  color: var(--accent);
-  animation: blink 1.1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+/* A little sprout: a leaf-shaped dot made from one rounded square */
+.brand-mark {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: linear-gradient(135deg, var(--mint), var(--sprout));
+  border-radius: 0 70% 0 70%;
+  box-shadow: 0 0 0 3px rgba(187, 247, 208, 0.18);
 }
 
 .tabs {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.2rem;
   padding: 0.25rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--well);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
 }
 .tab {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-weight: 500;
   background: none;
   border: 0;
-  padding: 0.4rem 1rem;
-  border-radius: 7px;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--on-green);
+  text-transform: capitalize;
+  transition: background 0.15s;
+}
+.tab:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 .tab.is-on {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
+  background: var(--paper);
+  color: var(--pine);
+  font-weight: 600;
 }
 
 .site-footer {
   margin-top: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -129,46 +162,53 @@ select {
   display: inline-block;
   width: 1.4rem;
   height: 0.8rem;
-  border: 1.5px dashed var(--accent-2);
+  border: 1.5px dashed var(--leaf);
   border-radius: 3px;
 }
 
 .panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.25rem;
-  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
 }
 
 h2 {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  color: var(--pine);
   margin: 0 0 0.75rem;
+}
+h2::first-letter {
+  text-transform: uppercase;
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 0.9rem;
 }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
 }
 
 .notice {
-  border: 1px solid rgba(250, 204, 21, 0.4);
-  background: rgba(250, 204, 21, 0.08);
-  color: var(--warn);
-  border-radius: 10px;
+  border: 1px solid var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 12px;
   padding: 0.5rem 1rem;
   margin-bottom: 1rem;
   font-size: 0.9rem;
+  box-shadow: var(--shadow);
 }
 .notice p {
   margin: 0.25rem 0;
@@ -177,32 +217,45 @@ h2 {
 /* ---------- buttons and inputs ---------- */
 
 .btn {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--pine);
+  color: var(--on-green);
   border: 0;
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  padding: 0.55rem 1.1rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover {
+  background: var(--leaf);
 }
 .btn.ghost {
-  background: none;
-  color: var(--text);
-  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--pine);
+  border: 1px solid var(--line-strong);
+}
+.btn.ghost:hover {
+  background: var(--mist);
 }
 .btn.ghost.danger {
   color: var(--danger);
-  border-color: rgba(248, 113, 113, 0.5);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.btn.ghost.danger:hover {
+  background: #fef2f2;
 }
 
 .link-btn {
   background: none;
   border: 0;
-  color: var(--accent);
+  color: var(--leaf);
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   padding: 0.25rem;
+}
+.link-btn:hover {
+  text-decoration: underline;
 }
 .link-btn.danger {
   color: var(--danger);
@@ -210,28 +263,37 @@ h2 {
 
 .chip {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  background: var(--well);
-  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  padding: 0.25rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--ink-soft);
+}
+.chip:hover {
+  border-color: var(--leaf);
 }
 .chip.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--on-green);
+  font-weight: 600;
 }
 
 input,
 select {
-  background: var(--well);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.45rem 0.6rem;
+  background: var(--paper-tint);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
   width: 100%;
+  color: var(--ink);
+}
+input:focus,
+select:focus {
+  background: var(--paper);
+  border-color: var(--leaf);
 }
 
 label {
@@ -239,7 +301,8 @@ label {
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.85rem;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
 fieldset {
@@ -252,7 +315,8 @@ fieldset {
 }
 legend {
   font-size: 0.85rem;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--ink-soft);
   margin-bottom: 0.3rem;
   padding: 0;
 }
@@ -273,7 +337,7 @@ legend {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid rgba(74, 222, 128, 0.08);
+  border-top: 1px solid var(--line);
 }
 .hour-line span {
   position: absolute;
@@ -281,41 +345,50 @@ legend {
   left: 0;
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
-/* Each block mixes its own color (--block-color, set inline) with the
-   dark background, so any color stays readable. */
+/* Each block tints its own color (--block-color, set inline) toward white,
+   so a bright class color becomes a soft wash with a strong edge, and the
+   text stays dark green ink for easy reading. */
 .block {
   position: absolute;
   left: 3px;
   right: 3px;
   overflow: hidden;
-  border-radius: 6px;
-  border-left: 3px solid var(--block-color);
-  background: color-mix(in srgb, var(--block-color) 22%, #03170e);
-  padding: 0.15rem 0.4rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--block-color);
+  background: color-mix(in srgb, var(--block-color) 22%, white);
+  color: var(--ink);
+  padding: 0.2rem 0.45rem;
   font-size: 0.75rem;
   line-height: 1.25;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 1px 2px rgba(15, 61, 36, 0.08);
 }
 .block strong {
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .block span {
-  color: color-mix(in srgb, var(--block-color) 40%, var(--text));
+  color: color-mix(in srgb, var(--block-color) 35%, var(--ink));
   font-size: 0.7rem;
 }
 /* Routines are quieter, study time is dashed: "the app put this here" */
 .block-routine {
-  background: color-mix(in srgb, var(--block-color) 12%, #03170e);
+  background: color-mix(in srgb, var(--block-color) 12%, white);
 }
 .block-study {
-  border: 1.5px dashed var(--block-color);
-  background: color-mix(in srgb, var(--block-color) 10%, #03170e);
+  border: 1.5px dashed color-mix(in srgb, var(--block-color) 70%, var(--ink));
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--block-color) 10%, white) 0 6px,
+    color-mix(in srgb, var(--block-color) 16%, white) 6px 12px
+  );
+  box-shadow: none;
 }
 
 .now-line {
@@ -345,20 +418,24 @@ legend {
 }
 .week-head {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-align: center;
-  padding-bottom: 0.5rem;
-  color: var(--muted);
+  padding: 0.3rem 0;
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
 }
 .week-head.is-today {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--on-green);
+  background: var(--pine);
+  border-radius: 999px;
+  margin-inline: 0.5rem;
+  font-weight: 600;
 }
 .week-col {
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--line);
 }
 .week-col.is-today {
-  background: rgba(74, 222, 128, 0.04);
+  background: linear-gradient(180deg, var(--mist), rgba(236, 253, 243, 0.3));
 }
 .hour-labels .hour-line {
   border-top-color: transparent;
@@ -386,7 +463,7 @@ legend {
 .today-body {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.2fr);
-  gap: 1.5rem;
+  gap: 1.75rem;
   align-items: start;
 }
 .today-timeline {
@@ -405,15 +482,22 @@ legend {
 }
 
 .up-next {
-  border: 1px solid var(--block-color);
-  background: color-mix(in srgb, var(--block-color) 14%, #03170e);
-  border-radius: 12px;
-  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  padding: 0.85rem 1.1rem;
   display: flex;
   flex-direction: column;
+  color: var(--on-green);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--block-color) 45%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--pine), var(--forest));
+}
+.up-next .eyebrow {
+  color: var(--mint);
 }
 .up-next strong {
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 .stats {
@@ -422,16 +506,18 @@ legend {
   gap: 0.75rem;
 }
 .stats > div {
-  background: var(--well);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.6rem 0.9rem;
+  background: linear-gradient(160deg, var(--mist), var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
   display: flex;
   flex-direction: column;
 }
 .stats strong {
-  font-family: var(--font-mono);
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--pine);
 }
 
 .agenda-list {
@@ -440,33 +526,37 @@ legend {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 .agenda-list li {
   display: grid;
   grid-template-columns: 5.5rem 1fr auto;
   gap: 0.5rem;
   align-items: baseline;
-  padding: 0.45rem 0.7rem;
-  border-left: 3px solid var(--block-color);
-  background: var(--well);
-  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  border-left: 4px solid var(--block-color);
+  background: var(--paper-tint);
+  border-radius: 8px;
 }
 .agenda-list li.is-past {
-  opacity: 0.45;
+  opacity: 0.5;
 }
 .agenda-time {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.agenda-label {
+  font-weight: 500;
 }
 .agenda-label small {
-  color: var(--muted);
+  color: var(--ink-soft);
+  font-weight: 400;
 }
 .agenda-kind {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
 }
 
 /* ---------- setup ---------- */
@@ -487,15 +577,16 @@ legend {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 .item-list li {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--well);
-  border-radius: 8px;
-  padding: 0.45rem 0.6rem;
+  background: var(--paper-tint);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
 }
 .item-main {
   flex: 1;
@@ -503,8 +594,11 @@ legend {
   flex-direction: column;
   min-width: 0;
 }
+.item-main strong {
+  font-weight: 600;
+}
 .item-main small {
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 0.78rem;
 }
 .swatch {
@@ -512,13 +606,14 @@ legend {
   height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(15, 61, 36, 0.15);
 }
 
 .item-form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed var(--line-strong);
   padding-top: 1rem;
 }
 .item-form.inline {
@@ -552,10 +647,11 @@ legend {
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(15, 61, 36, 0.15);
 }
 .color-dot.is-on {
-  border-color: var(--text);
-  box-shadow: 0 0 0 2px var(--bg-mid) inset;
+  border-color: var(--paper);
+  box-shadow: 0 0 0 2px var(--pine);
 }
 
 .goal-table {
@@ -567,7 +663,7 @@ legend {
 .goal-table th {
   text-align: left;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--ink-soft);
   padding-bottom: 0.3rem;
 }
 .goal-table td {
@@ -586,5 +682,11 @@ legend {
   .agenda {
     position: static;
     order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

@@ -24,7 +24,7 @@ export default function TodayView({ plan, study, goalColors, today, now }) {
   return (
     <section className="panel today">
       <div className="today-top">
-        <h2>// {isToday ? 'today' : DAY_NAMES[day].toLowerCase()}</h2>
+        <h2>{isToday ? 'today' : DAY_NAMES[day].toLowerCase()}</h2>
         <div className="day-switch" role="group" aria-label="Pick a day">
           {DAYS.map((d, i) => (
             <button

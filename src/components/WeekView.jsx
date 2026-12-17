@@ -10,7 +10,7 @@ export default function WeekView({ plan, study, goalColors, today, now }) {
 
   return (
     <section className="panel week">
-      <h2>// this week</h2>
+      <h2>this week</h2>
       <div className="week-grid">
         <div className="week-head" />
         {DAYS.map((d, i) => (

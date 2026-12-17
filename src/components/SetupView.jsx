@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CATEGORY_COLORS } from '../lib/colors.js'
 import { CLASS_COLORS, ROUTINE_CATEGORIES, newId } from '../lib/storage.js'
 import { DAYS, formatDuration, formatTime, toMinutes } from '../lib/time.js'
 
@@ -74,14 +75,14 @@ function FixedItemPanel({ title, hint, kind, items, onChange }) {
 
   return (
     <section className="panel">
-      <h2>// {title}</h2>
+      <h2>{title}</h2>
       <p className="muted">{hint}</p>
 
       {items.length > 0 && (
         <ul className="item-list">
           {items.map((x) => (
             <li key={x.id}>
-              <span className="swatch" style={{ background: x.color ?? 'var(--muted)' }} />
+              <span className="swatch" style={{ background: x.color ?? CATEGORY_COLORS[x.category] }} />
               <span className="item-main">
                 <strong>{x.name}</strong>
                 <small>
@@ -221,7 +222,7 @@ function StudyPanel({ goals, onChange }) {
 
   return (
     <section className="panel">
-      <h2>// study goals</h2>
+      <h2>study goals</h2>
       <p className="muted">
         Say how much you want to study for something each week. The planner finds open time and
         spreads the sessions across the week (dashed blocks).
@@ -324,7 +325,7 @@ function SettingsPanel({ settings, onChange, onStartFresh, onLoadExample }) {
 
   return (
     <section className="panel">
-      <h2>// settings</h2>
+      <h2>settings</h2>
       <div className="row">
         <label>
           Wake up

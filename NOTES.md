@@ -9,6 +9,7 @@ This is an extra artifact for TCSS 490 (worth +0.3), and it's also something I w
 ## AI tools used
 
 - Session 1: Claude Code
+- Session 2: Claude Code
 
 ## Session 1: Dec 16
 
@@ -47,6 +48,28 @@ This is an extra artifact for TCSS 490 (worth +0.3), and it's also something I w
 - The code is split into folders by job. `lib/` holds the scheduling logic in plain JavaScript with no React in it. `components/` holds the React components, which only draw things on the screen. `App.jsx` is the manager: it holds the app's state (my whole plan) and passes it down to the components as props.
 - The reason for this structure is that each part can be tested and changed on its own. The scheduling logic has its own tests that run without a browser, and I can change how a screen looks without breaking the logic.
 - I only needed to build the `Timeline` component once. It draws one day's blocks, and both the Today and Week views reuse it. The week view just draws it seven times.
+
+## Session 2: Dec 16
+
+**Asked Claude Code for:**
+
+1. A redesign using the approach of Anthropic's frontend-design skill: a green-white gradient look instead of only dark green.
+2. To push the update to GitHub.
+
+**Decided:**
+
+- The frontend-design skill isn't installed in my Claude Code, so Claude followed its main method by hand: pick one clear design direction before writing code, and avoid default-looking fonts and layouts.
+- **Direction: "botanical planner paper."** The page starts deep forest green at the top and fades through mint into white, and the cards sit on it like white stationery with dark green text. The white part has a faint dot grid, like planner paper.
+- **Fonts:** Fraunces (a soft serif) for the title and headings, Instrument Sans for reading text, and JetBrains Mono kept for times so they line up. Inter was dropped because it's the font every site uses.
+- Title changed from `~/day-planner_` (terminal style, from my portfolio) to "Day *Planner*" with a small leaf mark. Headings lost their `//` prefix.
+- Class colors stay the same in the saved data, so plans already saved in a browser still work. The CSS now mixes each color toward white (`color-mix`) instead of toward dark green, so blocks are soft colors with dark text.
+- Study blocks now have light diagonal stripes as well as the dashed border, so they stand out more on a light background.
+- "Up next" is a dark green card, so the most important thing on the Today tab stands out.
+- Only the CSS and the fonts changed, plus three small markup edits (headings, title, and routine color dots). The class names stayed the same, so the React components didn't need to change.
+
+**Abandoned:**
+
+- A dark-to-white gradient with no light mode. Text would need to switch from light to dark partway down the page, which is hard to keep readable.
 
 ## Next steps
 

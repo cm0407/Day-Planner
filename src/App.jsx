@@ -68,7 +68,8 @@ export default function App() {
     <div className="app">
       <header className="site-header">
         <div className="brand">
-          <span className="prompt">~/</span>day-planner<span className="cursor">_</span>
+          <span className="brand-mark" aria-hidden="true" />
+          Day <em>Planner</em>
         </div>
         <nav className="tabs" aria-label="Views">
           {TABS.map((t) => (
