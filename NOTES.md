@@ -52,6 +52,6 @@ This is an extra artifact for TCSS 490 (worth +0.3), and it's also something I w
 
 - [ ] Run it locally and try it with my real schedule
 - [x] Create the GitHub repo `Day-Planner` and push
-- [ ] Set Pages to deploy from GitHub Actions (Settings → Pages → Source)
+- [x] Set Pages to deploy from GitHub Actions. Live at https://cm0407.github.io/Day-Planner/
 - [ ] Write my reflection on the portfolio card, push the portfolio, and submit the link to Extra Artifact 1 on Canvas
 - [ ] Possible next features: deadlines → work time, check-offs with a weekly summary, studying later in the day instead of always first thing

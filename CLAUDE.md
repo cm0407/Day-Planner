@@ -2,7 +2,7 @@
 
 Day Planner: Collins's TCSS 490 (Autumn 2026) Extra Artifact 1 (+0.3), and a planner Collins uses personally. Classes and routines are typed in by hand; study goals ("N hours/week in M-minute sessions") are auto-placed into free time. Its card is the `extra: true` entry in `../Portfolio/cards.js`; the link goes to Extra Artifact 1 in the Unit 10 module on Canvas.
 
-Repo: https://github.com/cm0407/day-planner (planned) · Live: https://cm0407.github.io/day-planner/ (once Pages is on)
+Repo: https://github.com/cm0407/Day-Planner · Live: https://cm0407.github.io/Day-Planner/ (Pages paths are case-sensitive: the lowercase URL 404s)
 
 ## Working with Collins
 
